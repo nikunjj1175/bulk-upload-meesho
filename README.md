@@ -282,3 +282,23 @@ DevTools → Copy XPath → selector file માં paste કરો.
 ---
 
 **સારાંશ:** Login → Bulk Catalog Upload → **Your Category** click → `upload-files/` માંથી Excel upload. Credentials `.env` માં; Excel `upload-files/` માં.
+
+# Meesho Supplier Panel
+MEESHO_BASE_URL=https://supplier.meesho.com
+MEESHO_LOGIN_URL=https://supplier.meesho.com/panel/v3/new/root/login
+
+# firm name
+MEESHO_BULK_UPLOAD_URL=URL/bulk
+MEESHO_EMAIL=abc@gmail.com
+
+MEESHO_PASSWORD=abc123@
+
+# Upload folder — તમારી Excel અહીં મૂકો
+UPLOAD_FOLDER=./upload-files
+
+BULK_CATEGORY_NAME=Kurti With Bottomwear
+
+WDIO_TIMEOUT=30000
+TEST_TIMEOUT=300000
+
+SLOW_MODE=true
