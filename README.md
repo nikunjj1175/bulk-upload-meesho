@@ -289,6 +289,7 @@ MEESHO_LOGIN_URL=https://supplier.meesho.com/panel/v3/new/root/login
 
 # firm name
 MEESHO_BULK_UPLOAD_URL=URL/bulk
+
 MEESHO_EMAIL=abc@gmail.com
 
 MEESHO_PASSWORD=abc123@
