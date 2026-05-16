@@ -1,0 +1,21 @@
+{
+  "name": "bulk-upload-meesho",
+  "version": "1.0.0",
+  "description": "Meesho seller bulk catalog upload — WebdriverIO + Cucumber BDD",
+  "type": "module",
+  "scripts": {
+    "test": "wdio run ./wdio.conf.js",
+    "test:bulk": "wdio run ./wdio.conf.js --cucumberOpts.tags=@bulk-upload",
+    "test:smoke": "wdio run ./wdio.conf.js --cucumberOpts.tags=@smoke"
+  },
+  "devDependencies": {
+    "@wdio/cli": "^9.4.0",
+    "@wdio/cucumber-framework": "^9.4.0",
+    "@wdio/globals": "^9.4.0",
+    "@wdio/local-runner": "^9.4.0",
+    "@wdio/spec-reporter": "^9.4.0",
+    "dotenv": "^16.4.7",
+    "webdriverio": "^9.4.0",
+    "xlsx": "^0.18.5"
+  }
+}
