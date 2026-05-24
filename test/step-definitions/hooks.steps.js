@@ -7,22 +7,15 @@ import { getAllUploadFiles } from '../support/utils/file-picker.js';
 Before(async function () {
   validateEnv();
   ensureDir(resolveFromRoot('./screenshots'));
+});
+
+Before({ tags: '@bulk-upload' }, async function () {
   ensureDir(resolveFromRoot(process.env.UPLOAD_FOLDER || './upload-files'));
 
   this.uploadFiles = getAllUploadFiles();
   this.uploadResults = [];
 
-  const fileCount = this.uploadFiles.length;
-  const perFileMs = Number(process.env.UPLOAD_SUCCESS_TIMEOUT_MS) || 180000;
-  const minTimeout = fileCount * (perFileMs + 60000);
-
-  if (Number(process.env.TEST_TIMEOUT) < minTimeout) {
-    console.log(
-      `[setup] ${fileCount} file(s) in queue. Recommend TEST_TIMEOUT >= ${minTimeout}ms`,
-    );
-  }
-
-  console.log(`[setup] Upload queue (${fileCount}):`);
+  console.log(`[setup] Bulk upload queue (${this.uploadFiles.length}):`);
   this.uploadFiles.forEach((f, i) => console.log(`  ${i + 1}. ${f.name}`));
 });
 

@@ -5,16 +5,18 @@ import dotenv from 'dotenv';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: path.join(__dirname, '.env') });
 
+// const ACTIVE_TEST = './test/features/bulk-catalog-upload.feature';
+const ACTIVE_TEST = './test/features/inventory-pause-outofstock.feature';
+
 export const config = {
   runner: 'local',
-  specs: ['./test/features/**/*.feature'],
+  specs: [ACTIVE_TEST],
   exclude: [],
   maxInstances: 1,
   capabilities: [
     {
       browserName: 'chrome',
       'goog:chromeOptions': {
-        // Headed by default (no --headless). Watch automation in Chrome window.
         args: ['--start-maximized', '--disable-notifications'],
       },
     },
@@ -26,6 +28,8 @@ export const config = {
     '@wdio/local-runner': 'warn',
   },
   bail: 0,
+  specFileRetries: Number(process.env.SPEC_FILE_RETRIES) ?? 2,
+  specFileRetriesDelay: Number(process.env.SPEC_FILE_RETRIES_DELAY) || 3000,
   waitforTimeout: Number(process.env.WDIO_TIMEOUT) || 30000,
   connectionRetryTimeout: 120000,
   connectionRetryCount: 5,

@@ -14,7 +14,7 @@ export const BulkCatalogXpath = {
 
   UPLOAD_BTN: '//button/*[normalize-space(text())="Upload"]',
 
-  // આ message દેખાય → તરત next file (refresh પછી)
+  UPLOAD_ERROR_MSG: '//p[text()="Something went wrong. Please try again."]',
   FILE_UPLOAD_SUCCESS: '//p[contains(text(),"File uploaded successfully.")]',
 };
 

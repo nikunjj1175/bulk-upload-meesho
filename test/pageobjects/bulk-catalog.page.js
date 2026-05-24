@@ -14,6 +14,10 @@ class BulkCatalogPage extends BasePage {
     return Number(process.env.UPLOAD_SUCCESS_TIMEOUT_MS) || 180000;
   }
 
+  get errorRetryPause() {
+    return Number(process.env.UPLOAD_ERROR_RETRY_PAUSE_MS) || 4000;
+  }
+
   get categoryXpath() {
     const name = process.env.BULK_CATEGORY_NAME?.trim();
     return name
@@ -73,16 +77,47 @@ class BulkCatalogPage extends BasePage {
     }
   }
 
-  async waitForFileUploadSuccess(fileName) {
-    await browser.waitUntil(
-      async () => await exists(BulkCatalogXpath.FILE_UPLOAD_SUCCESS),
-      {
-        timeout: this.successTimeout,
-        interval: 1000,
-        timeoutMsg: `"File uploaded successfully." not shown for: ${fileName}`,
-      },
+  async hasUploadError() {
+    return exists(BulkCatalogXpath.UPLOAD_ERROR_MSG);
+  }
+
+  async hasUploadSuccess() {
+    return exists(BulkCatalogXpath.FILE_UPLOAD_SUCCESS);
+  }
+
+  /**
+   * Upload 1 વાર click → success થાય તો stop.
+   * ફક્ત error આવે ત્યારે જ 2 sec wait + ફરી Upload click.
+   */
+  async clickUploadUntilSuccess(fileName) {
+    const deadline = Date.now() + this.successTimeout;
+    let attempt = 0;
+
+    await this.clickUploadButton();
+    attempt = 1;
+
+    while (Date.now() < deadline) {
+      if (await this.hasUploadSuccess()) {
+        console.log(`[upload] ✓ ${fileName} — success (${attempt} upload click(s))`);
+        return;
+      }
+
+      if (await this.hasUploadError()) {
+        console.log(
+          `[upload] "Something went wrong" — wait ${this.errorRetryPause}ms, retry Upload`,
+        );
+        await browser.pause(this.errorRetryPause);
+        attempt += 1;
+        await this.clickUploadButton();
+        continue;
+      }
+
+      await browser.pause(500);
+    }
+
+    throw new Error(
+      `"File uploaded successfully." not shown for: ${fileName} (after ${attempt} upload click(s))`,
     );
-    console.log(`[upload] ✓ ${fileName} — success message visible`);
   }
 
   /** Next file માટે: refresh → Add Catalog in Bulk → category → upload area */
@@ -112,8 +147,7 @@ class BulkCatalogPage extends BasePage {
       try {
         await this.prepareForUpload(i);
         await this.uploadExcelFile(fullPath);
-        await this.clickUploadButton();
-        await this.waitForFileUploadSuccess(name);
+        await this.clickUploadUntilSuccess(name);
         deleteUploadedFile(fullPath);
         results.push({ name, status: 'success', index: i + 1 });
       } catch (err) {
